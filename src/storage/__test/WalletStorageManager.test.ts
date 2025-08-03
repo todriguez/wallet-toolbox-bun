@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import * as bsv from '@bsv/sdk'
 import { StorageKnex, wait, WalletStorageManager } from '../..'
 import { _tu, TestWalletNoSetup } from '../../../test/utils/TestUtilsWalletStorage'
@@ -6,7 +7,7 @@ import * as dotenv from 'dotenv'
 
 dotenv.config()
 describe('WalletStorageManager tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   const env = _tu.getEnvFlags('test')
   const ctxs: TestWalletNoSetup[] = []

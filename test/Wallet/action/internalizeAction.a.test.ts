@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { Beef, InternalizeOutput } from '@bsv/sdk'
 import { sdk, StorageKnex } from '../../../src/index.all'
 import { _tu, expectToThrowWERR, TestWalletNoSetup } from '../../utils/TestUtilsWalletStorage'
@@ -7,7 +8,7 @@ import { getBeefForTransaction } from '../../../src/storage/methods/getBeefForTr
  * NOT PASSING YET
  */
 describe.skip('internalizeAction tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   const env = _tu.getEnvFlags('test')
   const ctxs: TestWalletNoSetup[] = []

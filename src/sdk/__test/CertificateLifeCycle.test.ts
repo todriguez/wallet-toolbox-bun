@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import {
   Certificate,
   KeyDeriver,
@@ -11,7 +12,7 @@ import {
 import { sdk } from '../../index.all'
 
 describe('CertificateLifeCycle tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   test('2a complete flow MasterCertificate and VerifiableCertificate', async () => {
     // Issuer beging with an un-encrypted (decrypted) raw certificate template:

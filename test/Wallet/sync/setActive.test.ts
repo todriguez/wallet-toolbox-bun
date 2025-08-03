@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import knex from 'knex'
 import { sdk, Setup, StorageKnex, wait } from '../../../src'
 import { _tu, logger, TestWalletNoSetup } from '../../utils/TestUtilsWalletStorage'
@@ -16,7 +17,7 @@ const waitFor2 = async () => {
 }
 
 describe('setActive tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   const env = _tu.getEnv('test')
   const chain = env.chain

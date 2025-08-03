@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { _tu, logger, TestSetup1 } from '../../utils/TestUtilsWalletStorage'
 import {
   randomBytesBase64,
@@ -15,7 +16,7 @@ import 'fake-indexeddb/auto'
 import { openDB } from 'idb'
 
 describe('idb transactionAbort tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   const chain: sdk.Chain = 'test'
   const env = _tu.getEnv(chain)

@@ -1,8 +1,9 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { EntityUser } from '../EntityUser'
 import { createSyncMap, sdk, SyncMap, TableUser } from '../../../../../src'
 import { TestUtilsWalletStorage as _tu, TestWalletNoSetup } from '../../../../../test/utils/TestUtilsWalletStorage'
 describe('User class method tests', () => {
-  jest.setTimeout(99999999) // Extend timeout for database operations
+  // Test timeout: 99999999ms // Extend timeout for database operations
 
   const env = _tu.getEnv('test') // Test environment
   const ctxs: TestWalletNoSetup[] = [] // Context for primary databases

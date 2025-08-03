@@ -15,7 +15,8 @@
     "declaration": true,
     "declarationMap": true,
     "composite": true,
-    "noImplicitOverride": true
+    "noImplicitOverride": true,
+    "types": ["bun-types"]
   },
   "include": [
     "src/**/*",

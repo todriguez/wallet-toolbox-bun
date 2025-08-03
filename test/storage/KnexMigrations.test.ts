@@ -1,9 +1,10 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { _tu } from '../utils/TestUtilsWalletStorage'
 import { KnexMigrations, StorageKnex, wait } from '../../src/index.all'
 import { Knex } from 'knex'
 
 describe('KnexMigrations tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   const knexs: Knex[] = []
   const env = _tu.getEnvFlags('test')

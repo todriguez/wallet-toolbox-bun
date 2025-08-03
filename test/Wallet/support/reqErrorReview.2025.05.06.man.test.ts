@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { Beef, Transaction, WalletOutput } from '@bsv/sdk'
 import {
   EntityProvenTxReq,
@@ -29,7 +30,7 @@ const options: LocalWalletTestOptions = {
 }
 
 describe('reqErrorReview.2025.05.06.man tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   // OVERWRITES EXISTING FILE CONTENTS!!!!
   test.skip('0 grab reqs history as local sqlite file', async () => {

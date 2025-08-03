@@ -1,8 +1,9 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { _tu, expectToThrowWERR } from '../../utils/TestUtilsWalletStorage'
 import { sdk } from '../../../src/index.client'
 
 describe('getHeight tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   const ctxs: any[] = []
   const env = _tu.getEnv('test')

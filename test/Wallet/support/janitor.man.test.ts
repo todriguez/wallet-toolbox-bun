@@ -1,8 +1,9 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { Services, StorageKnex } from '../../../src'
 import { _tu } from '../../utils/TestUtilsWalletStorage'
 
 describe('janitor tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   test('0 review utxos by identity key', async () => {
     const env = _tu.getEnv('main')

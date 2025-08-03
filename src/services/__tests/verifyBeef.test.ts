@@ -1,10 +1,11 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { Beef } from '@bsv/sdk'
 import { Services } from '../Services'
 import { _tu, logger } from '../../../test/utils/TestUtilsWalletStorage'
 import { verifyTruthy } from '../../utility/utilityHelpers'
 
 describe('verifyBeef tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   test('0_', async () => {
     const bhex =

@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { Setup } from '../../../src'
 import { sdk, StorageSyncReader, wait } from '../../../src/index.client'
 import { TaskCheckForProofs } from '../../../src/monitor/tasks/TaskCheckForProofs'
@@ -18,7 +19,7 @@ const main_satoshi_shop = process.env.SATOSHI_SHOP_MAIN_IDENTITY || ''
  * The inital import from staging dojo takes around 100 seconds... be patient.
  */
 describe('Wallet sync tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   beforeAll(async () => {})
 

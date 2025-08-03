@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { WalletClient } from '@bsv/sdk'
 import { sdk, verifyOne } from '../../../src'
 import {
@@ -9,7 +10,7 @@ import {
 import { _tu, TestWalletNoSetup } from '../../utils/TestUtilsWalletStorage'
 
 describe('specOps tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   test('00', () => {})
   if (_tu.noTestEnv('test')) return

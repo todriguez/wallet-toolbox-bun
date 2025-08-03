@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import {
   Beef,
@@ -28,7 +29,7 @@ import dotenv from 'dotenv'
 dotenv.config()
 
 describe('walletLive test', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   const env = _tu.getEnv('test')
   const myIdentityKey = env.identityKey

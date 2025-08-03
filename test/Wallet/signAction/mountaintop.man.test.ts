@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import {
   Beef,
   BigNumber,
@@ -14,7 +15,7 @@ import { Setup, verifyInteger, verifyTruthy, Wallet } from '../../../src'
 import { parseWalletOutpoint } from '../../../src/sdk'
 
 describe('mountaintop tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   test('0 signature validity', async () => {
     // obtain the secrets environment for the testnet network.

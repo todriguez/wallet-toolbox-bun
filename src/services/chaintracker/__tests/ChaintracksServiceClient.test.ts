@@ -1,8 +1,9 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { sdk } from '../../../index.client'
 import { ChaintracksServiceClient } from '../chaintracks'
 
 describe('ChaintracksServiceClient tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   test('0', async () => {
     const chains: sdk.Chain[] = ['test', 'main']

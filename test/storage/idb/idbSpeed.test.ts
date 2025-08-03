@@ -1,10 +1,11 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { ListActionsArgs } from '@bsv/sdk'
 import { _tu, logger } from '../../utils/TestUtilsWalletStorage'
 
 import 'fake-indexeddb/auto'
 
 describe('idbSpeed tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   const testName = () => expect.getState().currentTestName || 'test'
 

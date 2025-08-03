@@ -1,13 +1,14 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { OriginatorDomainNameStringUnder250Bytes } from '@bsv/sdk'
 import { listCertificates } from '../../../src/storage/methods/listCertificates'
 import { StorageProvider } from '../../../src/storage/StorageProvider'
 import { sdk, TableCertificate, TableCertificateField } from '../../../src/index.all'
 import { TrxToken } from '../../../src/sdk'
 
-jest.mock('../../../src/storage/StorageProvider')
+// TODO: Mock ../../../src/storage/StorageProvider with Bun
 
 describe('listCertificates', () => {
-  let mockStorage: jest.Mocked<StorageProvider>
+  let mockStorage: StorageProvider
   let auth: sdk.AuthId
 
   // This is a valid, minimal set of arguments for listCertificates
@@ -25,11 +26,11 @@ describe('listCertificates', () => {
     // Create a fresh mock of the storage
     mockStorage = {
       // We only need to mock the methods that are actually used by listCertificates
-      transaction: jest.fn().mockImplementation(mockTransaction),
-      findCertificates: jest.fn(),
-      findCertificateFields: jest.fn(),
-      countCertificates: jest.fn()
-    } as unknown as jest.Mocked<StorageProvider>
+      transaction: (() => {}) = mockTransaction,
+      findCertificates: (() => {}),
+      findCertificateFields: (() => {}),
+      countCertificates: (() => {})
+    } as unknown as StorageProvider
 
     // Auth with a valid user ID
     auth = {
@@ -52,7 +53,7 @@ describe('listCertificates', () => {
   })
 
   afterEach(() => {
-    jest.clearAllMocks()
+    // Clear all mocks
   })
 
   test('should return an empty result when no certificates are found', async () => {
@@ -134,7 +135,7 @@ describe('listCertificates', () => {
 
     mockStorage.findCertificates.mockResolvedValueOnce(fakeCerts)
     // Make sure we return correct fields for each certificate
-    mockStorage.findCertificateFields.mockImplementation(async (args: sdk.FindCertificateFieldsArgs) => {
+    mockStorage.findCertificateFields = async (args: sdk.FindCertificateFieldsArgs => {
       if (args.partial?.certificateId === 1) return fakeFieldsForCert1
       if (args.partial?.certificateId === 2) return fakeFieldsForCert2
       return []
@@ -216,7 +217,7 @@ describe('listCertificates', () => {
     ]
 
     // Suppose each cert has no fields
-    mockStorage.findCertificateFields.mockResolvedValue([])
+    mockStorage.findCertificateFields = async () => ([])
 
     // We return exactly 2 certs, which is == limit
     mockStorage.findCertificates.mockResolvedValueOnce(fakeCerts)
@@ -333,7 +334,7 @@ describe('listCertificates', () => {
     mockStorage.findCertificates.mockResolvedValueOnce([cA, cB, cC])
 
     // Fields are none
-    mockStorage.findCertificateFields.mockResolvedValue([])
+    mockStorage.findCertificateFields = async () => ([])
 
     // We want to see it call countCertificates
     mockStorage.countCertificates.mockResolvedValueOnce(999)

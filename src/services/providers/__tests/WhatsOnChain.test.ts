@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { WhatsOnChainBroadcaster, WhatsOnChainConfig } from '@bsv/sdk'
 import { _tu } from '../../../../test/utils/TestUtilsWalletStorage'
 import { WhatsOnChain } from '../WhatsOnChain'
@@ -5,7 +6,7 @@ import { Services } from '../../Services'
 import { sdk, StorageClient, wait } from '../../../index.client'
 import { Setup, StorageKnex } from '../../../index.all'
 describe('whatsonchain tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   test('00', () => {})
   if (_tu.noTestEnv('test')) return

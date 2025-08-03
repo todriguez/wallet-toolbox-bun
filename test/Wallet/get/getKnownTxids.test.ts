@@ -1,8 +1,9 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { _tu, expectToThrowWERR, TestWalletNoSetup } from '../../utils/TestUtilsWalletStorage'
 import * as bsv from '@bsv/sdk'
 
 describe('getKnownTxids Tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   const env = _tu.getEnv('test')
   const ctxs: TestWalletNoSetup[] = []

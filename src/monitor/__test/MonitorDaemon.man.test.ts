@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import * as dotenv from 'dotenv'
 import { MonitorDaemon } from '../MonitorDaemon'
 dotenv.config()
@@ -5,7 +6,7 @@ dotenv.config()
 const cloudMySQLConnection = process.env.TEST_CLOUD_MYSQL_CONNECTION || '{}'
 
 describe('MonitorDaemon tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   test('0', async () => {
     const d = new MonitorDaemon({

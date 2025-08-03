@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { PrivateKey } from '@bsv/sdk'
 import { Setup } from '../../Setup'
 import { SetupClient } from '../../SetupClient'
@@ -6,7 +7,7 @@ import { StorageProvider, StorageProviderOptions } from '../StorageProvider'
 import 'fake-indexeddb/auto'
 
 describe('StorageIdb tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   test('0', async () => {
     const options: StorageProviderOptions = StorageProvider.createStorageBaseOptions('main')

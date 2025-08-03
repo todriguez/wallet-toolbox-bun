@@ -1,9 +1,10 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { _tu } from '../utils/TestUtilsWalletStorage'
 import { randomBytesBase64, randomBytesHex, sdk, StorageProvider, TableCommission } from '../../src/index.client'
 import { StorageKnex } from '../../src/storage/StorageKnex'
 
 describe('insert tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   const storages: StorageProvider[] = []
   const chain: sdk.Chain = 'test'

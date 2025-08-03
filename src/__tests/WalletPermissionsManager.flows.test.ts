@@ -1,10 +1,9 @@
-import { mockUnderlyingWallet, MockedBSV_SDK } from './WalletPermissionsManager.fixtures'
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock, spyOn } from 'bun:test'
+import { mockUnderlyingWallet, MockedBSV_SDK } from './WalletPermissionsManager.fixtures.bun'
 import { WalletPermissionsManager, PermissionToken } from '../WalletPermissionsManager'
 
-import { jest } from '@jest/globals'
-
 // We mock the underlying @bsv/sdk references with our test fixtures:
-jest.mock('@bsv/sdk', () => MockedBSV_SDK)
+mock.module('@bsv/sdk', () => MockedBSV_SDK)
 
 /**
  * A lightweight helper that forces the manager to never find any on-chain token.
@@ -12,10 +11,10 @@ jest.mock('@bsv/sdk', () => MockedBSV_SDK)
  * a new permission request if no token is found).
  */
 function mockNoTokensFound(manager: WalletPermissionsManager) {
-  jest.spyOn(manager as any, 'findProtocolToken').mockResolvedValue(undefined)
-  jest.spyOn(manager as any, 'findBasketToken').mockResolvedValue(undefined)
-  jest.spyOn(manager as any, 'findCertificateToken').mockResolvedValue(undefined)
-  jest.spyOn(manager as any, 'findSpendingToken').mockResolvedValue(undefined)
+  spyOn(manager as any, 'findProtocolToken').mockResolvedValue(undefined)
+  spyOn(manager as any, 'findBasketToken').mockResolvedValue(undefined)
+  spyOn(manager as any, 'findCertificateToken').mockResolvedValue(undefined)
+  spyOn(manager as any, 'findSpendingToken').mockResolvedValue(undefined)
 }
 
 describe('WalletPermissionsManager - Permission Request Flow & Active Requests', () => {
@@ -28,7 +27,7 @@ describe('WalletPermissionsManager - Permission Request Flow & Active Requests',
   })
 
   afterEach(() => {
-    jest.clearAllMocks()
+    // Clear all mocks
   })
 
   /**
@@ -43,7 +42,7 @@ describe('WalletPermissionsManager - Permission Request Flow & Active Requests',
       mockNoTokensFound(manager)
 
       // Spy on the manager's "onProtocolPermissionRequested" callbacks
-      const requestCallback = jest.fn(() => {})
+      const requestCallback = mock()
       manager.bindCallback('onProtocolPermissionRequested', requestCallback)
 
       // Make two parallel calls for the same resource
@@ -79,12 +78,24 @@ describe('WalletPermissionsManager - Permission Request Flow & Active Requests',
       const requestID = callbackArg.requestID
       expect(typeof requestID).toBe('string') // manager-generated
 
+      // Both calls should reject when we deny
+      const rejectionPromises = Promise.all([
+        callA.catch(err => {
+          expect(err.message).toBe('Permission denied.')
+          return 'rejected-a'
+        }),
+        callB.catch(err => {
+          expect(err.message).toBe('Permission denied.')
+          return 'rejected-b'
+        })
+      ])
+
       // Deny the request
       await manager.denyPermission(requestID)
 
-      // Both calls should reject
-      await expect(callA).rejects.toThrow(/Permission denied/)
-      await expect(callB).rejects.toThrow(/Permission denied/)
+      // Wait for both rejections
+      const results = await rejectionPromises
+      expect(results).toEqual(['rejected-a', 'rejected-b'])
 
       // Confirm activeRequests map is empty after denial
       const activeRequests = (manager as any).activeRequests as Map<string, any[]>
@@ -96,8 +107,8 @@ describe('WalletPermissionsManager - Permission Request Flow & Active Requests',
       mockNoTokensFound(manager)
 
       // Spy on basket & protocol request callbacks
-      const protocolRequestCb = jest.fn(() => {})
-      const basketRequestCb = jest.fn(() => {})
+      const protocolRequestCb = mock()
+      const basketRequestCb = mock()
       manager.bindCallback('onProtocolPermissionRequested', protocolRequestCb)
       manager.bindCallback('onBasketAccessRequested', basketRequestCb)
 
@@ -137,8 +148,8 @@ describe('WalletPermissionsManager - Permission Request Flow & Active Requests',
       await manager.denyPermission(bReqID)
 
       // Both calls should have rejected
-      await expect(pCall).rejects.toThrow(/Permission denied/)
-      await expect(bCall).rejects.toThrow(/Permission denied/)
+      await expect(pCall).rejects.toThrow('Permission denied.')
+      await expect(bCall).rejects.toThrow('Permission denied.')
 
       // activeRequests is empty
       const activeRequests = (manager as any).activeRequests as Map<string, any[]>
@@ -149,7 +160,7 @@ describe('WalletPermissionsManager - Permission Request Flow & Active Requests',
       // No tokens => triggers request flow
       mockNoTokensFound(manager)
 
-      const requestCb = jest.fn(() => {})
+      const requestCb = mock()
       manager.bindCallback('onProtocolPermissionRequested', requestCb)
 
       // Parallel calls
@@ -182,7 +193,8 @@ describe('WalletPermissionsManager - Permission Request Flow & Active Requests',
       // Now we grant permission for that same requestID
       // Because ephemeral is false by default, the manager will attempt to create on-chain tokens
       // We'll mock the internal createPermissionOnChain so it doesn't blow up
-      const createOnChainSpy = jest.spyOn(manager as any, 'createPermissionOnChain').mockResolvedValue(undefined)
+      const createOnChainSpy = spyOn(manager as any, 'createPermissionOnChain')
+      createOnChainSpy.mockResolvedValue(undefined)
 
       await manager.grantPermission({ requestID })
 
@@ -208,7 +220,7 @@ describe('WalletPermissionsManager - Permission Request Flow & Active Requests',
       // We do two separate calls for the same resource but at different times, resulting in separate queues.
       // Actually, the manager normally merges them into one queue if the resource is the same.
       // So let's do two different resources to ensure we get two separate keys.
-      const protoCb = jest.fn(() => {})
+      const protoCb = mock()
       manager.bindCallback('onProtocolPermissionRequested', protoCb)
 
       // Resource 1
@@ -238,7 +250,7 @@ describe('WalletPermissionsManager - Permission Request Flow & Active Requests',
 
       // Deny the second request only
       await manager.denyPermission(p2ReqID)
-      await expect(p2Promise).rejects.toThrow(/Permission denied/)
+      await expect(p2Promise).rejects.toThrow('Permission denied.')
 
       // But the first request is still waiting
       const activeRequests = (manager as any).activeRequests as Map<string, any[]>
@@ -246,7 +258,7 @@ describe('WalletPermissionsManager - Permission Request Flow & Active Requests',
 
       // Now let's deny the first request too
       await manager.denyPermission(p1ReqID)
-      await expect(p1Promise).rejects.toThrow(/Permission denied/)
+      await expect(p1Promise).rejects.toThrow('Permission denied.')
 
       // The queue is empty now
       expect(activeRequests.size).toBe(0)
@@ -262,11 +274,12 @@ describe('WalletPermissionsManager - Permission Request Flow & Active Requests',
       mockNoTokensFound(manager)
 
       // Bind the request callback
-      const requestCb = jest.fn(() => {})
+      const requestCb = mock()
       manager.bindCallback('onProtocolPermissionRequested', requestCb)
 
       // Force any on-chain creation attempt to be spied on
-      const createTokenSpy = jest.spyOn(manager as any, 'createPermissionOnChain')
+      const createTokenSpy = spyOn(manager as any, 'createPermissionOnChain')
+      createTokenSpy.mockResolvedValue({ txid: 'fake-txid', outputIndex: 0 })
 
       // 1) Call ensureProtocolPermission => triggers request
       const pCall1 = manager.ensureProtocolPermission({
@@ -317,7 +330,7 @@ describe('WalletPermissionsManager - Permission Request Flow & Active Requests',
       const reqID2 = (requestCb.mock as any).calls[1][0].requestID
       await manager.denyPermission(reqID2)
 
-      await expect(pCall2).rejects.toThrow(/Permission denied/)
+      await expect(pCall2).rejects.toThrow('Permission denied.')
     })
 
     it('should create a token if ephemeral=false, so subsequent calls do not re-trigger if unexpired', async () => {
@@ -329,13 +342,15 @@ describe('WalletPermissionsManager - Permission Request Flow & Active Requests',
       // But on subsequent calls, we can mock that the manager sees the newly created token.
 
       // Let's spy on "createPermissionOnChain" so we can intercept the new token
-      const createTokenSpy = jest.spyOn(manager as any, 'createPermissionOnChain').mockResolvedValue(undefined) // no real on-chain creation
+      const createTokenSpy = spyOn(manager as any, 'createPermissionOnChain')
+      createTokenSpy.mockResolvedValue(undefined) // no real on-chain creation
 
       // Spy on "findProtocolToken" so we can simulate that the second time it's called,
       // there's a valid token. We'll do this by setting the mock to return undefined the first time,
       // and a valid token the second time (or we can just rely on the manager's logic).
       let firstFindCall = true
-      jest.spyOn(manager as any, 'findProtocolToken').mockImplementation(async () => {
+      const findTokenSpy = spyOn(manager as any, 'findProtocolToken')
+      findTokenSpy.mockImplementation(async () => {
         if (firstFindCall) {
           firstFindCall = false
           return undefined // first time triggers request
@@ -358,7 +373,7 @@ describe('WalletPermissionsManager - Permission Request Flow & Active Requests',
       })
 
       // We'll observe the request callback
-      const requestCb = jest.fn(() => {})
+      const requestCb = mock()
       manager.bindCallback('onProtocolPermissionRequested', requestCb)
 
       // 1) First call => no token => triggers request
@@ -416,14 +431,16 @@ describe('WalletPermissionsManager - Permission Request Flow & Active Requests',
         securityLevel: 1,
         counterparty: 'self'
       }
-      jest.spyOn(manager as any, 'findProtocolToken').mockResolvedValue(expiredToken)
+      const findTokenSpy = spyOn(manager as any, 'findProtocolToken')
+      findTokenSpy.mockResolvedValue(expiredToken)
 
       // Spy on request callback
-      const requestCb = jest.fn(() => {})
+      const requestCb = mock()
       manager.bindCallback('onProtocolPermissionRequested', requestCb)
 
       // We'll also spy on "renewPermissionOnChain" to see if it's called
-      const renewSpy = jest.spyOn(manager as any, 'renewPermissionOnChain').mockResolvedValue(undefined)
+      const renewSpy = spyOn(manager as any, 'renewPermissionOnChain')
+      renewSpy.mockResolvedValue(undefined)
 
       // Call ensureProtocolPermission => sees expired token => triggers request with renewal
       const promise = manager.ensureProtocolPermission({

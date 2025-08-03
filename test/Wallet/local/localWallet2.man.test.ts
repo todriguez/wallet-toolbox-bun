@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { Beef, PrivateKey, SignActionArgs, WalletOutput } from '@bsv/sdk'
 import { sdk, Services, Setup, StorageKnex, TableUser } from '../../../src'
 import { _tu, TuEnv } from '../../utils/TestUtilsWalletStorage'
@@ -25,7 +26,7 @@ const options: LocalWalletTestOptions = {
 }
 
 describe('localWallet2 tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   test('0 monitor runOnce', async () => {
     const setup = await createSetup(chain, options)

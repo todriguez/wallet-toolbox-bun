@@ -1,8 +1,9 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { _tu, logger, TestWalletNoSetup } from '../utils/TestUtilsWalletStorage'
 import { LocalKVStore } from '@bsv/sdk'
 
 describe('LocalKVStore tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   const testName = () => expect.getState().currentTestName || 'test'
   let ctxs: TestWalletNoSetup[] = []

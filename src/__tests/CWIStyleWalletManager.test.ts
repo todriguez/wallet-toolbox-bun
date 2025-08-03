@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { WalletInterface, Random, Hash, Utils, PrivateKey, SymmetricKey } from '@bsv/sdk'
 import { PrivilegedKeyManager } from '../sdk'
 import { CWIStyleWalletManager, PBKDF2_NUM_ROUNDS, UMPToken, UMPTokenInteractor } from '../CWIStyleWalletManager'
@@ -21,52 +22,52 @@ function makeOutpoint(txid: string, vout: number): string {
  *  3. Forward to the real method if conditions pass
  */
 const mockUnderlyingWallet = {
-  getPublicKey: jest.fn(),
-  revealCounterpartyKeyLinkage: jest.fn(),
-  revealSpecificKeyLinkage: jest.fn(),
-  encrypt: jest.fn(),
-  decrypt: jest.fn(),
-  createHmac: jest.fn(),
-  verifyHmac: jest.fn(),
-  createSignature: jest.fn(),
-  verifySignature: jest.fn(),
-  createAction: jest.fn(),
-  signAction: jest.fn(),
-  abortAction: jest.fn(),
-  listActions: jest.fn(),
-  internalizeAction: jest.fn(),
-  listOutputs: jest.fn(),
-  relinquishOutput: jest.fn(),
-  acquireCertificate: jest.fn(),
-  listCertificates: jest.fn(),
-  proveCertificate: jest.fn(),
-  relinquishCertificate: jest.fn(),
-  discoverByIdentityKey: jest.fn(),
-  discoverByAttributes: jest.fn(),
-  isAuthenticated: jest.fn(),
-  waitForAuthentication: jest.fn(),
-  getHeight: jest.fn(),
-  getHeaderForHeight: jest.fn(),
-  getNetwork: jest.fn(),
-  getVersion: jest.fn()
+  getPublicKey: (() => {}),
+  revealCounterpartyKeyLinkage: (() => {}),
+  revealSpecificKeyLinkage: (() => {}),
+  encrypt: (() => {}),
+  decrypt: (() => {}),
+  createHmac: (() => {}),
+  verifyHmac: (() => {}),
+  createSignature: (() => {}),
+  verifySignature: (() => {}),
+  createAction: (() => {}),
+  signAction: (() => {}),
+  abortAction: (() => {}),
+  listActions: (() => {}),
+  internalizeAction: (() => {}),
+  listOutputs: (() => {}),
+  relinquishOutput: (() => {}),
+  acquireCertificate: (() => {}),
+  listCertificates: (() => {}),
+  proveCertificate: (() => {}),
+  relinquishCertificate: (() => {}),
+  discoverByIdentityKey: (() => {}),
+  discoverByAttributes: (() => {}),
+  isAuthenticated: (() => {}),
+  waitForAuthentication: (() => {}),
+  getHeight: (() => {}),
+  getHeaderForHeight: (() => {}),
+  getNetwork: (() => {}),
+  getVersion: (() => {})
 } as unknown as WalletInterface
 
 /**
  * A mock function that simulates building an underlying wallet.
  */
-const mockWalletBuilder = jest.fn(async (primaryKey, privilegedKeyManager) => {
+const mockWalletBuilder = async (primaryKey: any, privilegedKeyManager: any) => {
   // Return our mock underlying wallet object.
   return mockUnderlyingWallet
-})
+}
 
 /**
  * A mock UMPTokenInteractor implementation.
  * We can track whether buildAndSend is called with the right arguments, etc.
  */
 const mockUMPTokenInteractor: UMPTokenInteractor = {
-  findByPresentationKeyHash: jest.fn(async (hash: number[]) => undefined),
-  findByRecoveryKeyHash: jest.fn(async (hash: number[]) => undefined),
-  buildAndSend: jest.fn(
+  findByPresentationKeyHash: async ((hash: number[]) => undefined),
+  findByRecoveryKeyHash: async ((hash: number[]) => undefined),
+  buildAndSend: (
     async (wallet: WalletInterface, admin: string, token: UMPToken, oldToken?: UMPToken) => 'abcd.0'
   )
 }
@@ -74,13 +75,13 @@ const mockUMPTokenInteractor: UMPTokenInteractor = {
 /**
  * A mock "recoveryKeySaver" that claims it always saved the key successfully.
  */
-const mockRecoveryKeySaver = jest.fn(async (key: number[]) => true as true)
+const mockRecoveryKeySaver = async ((key: number[]) => true as true)
 
 /**
  * A mock "passwordRetriever" that we can customize to return a specific password
  * or throw if needed.
  */
-const mockPasswordRetriever = jest.fn(async () => 'test-password')
+const mockPasswordRetriever = async (() => 'test-password')
 
 const XOR = (n1: number[], n2: number[]): number[] => {
   if (n1.length !== n2.length) {
@@ -150,7 +151,7 @@ describe('CWIStyleWalletManager Tests', () => {
 
   beforeEach(() => {
     // Reset all mock calls
-    jest.clearAllMocks()
+    // Clear all mocks
 
     // We create a new manager for each test, with no initial snapshot
     manager = new CWIStyleWalletManager(
@@ -188,7 +189,7 @@ describe('CWIStyleWalletManager Tests', () => {
   describe('New user flow: presentation + password', () => {
     test('Successfully creates a new token and calls buildAndSend', async () => {
       // New wallet funder is a mock function
-      const newWalletFunder = jest.fn(() => {})
+      const newWalletFunder = (() => {})
       ;(manager as any).newWalletFunder = newWalletFunder
 
       // Mock that no token is found by presentation key hash
@@ -510,7 +511,7 @@ describe('CWIStyleWalletManager Tests', () => {
     let manager: CWIStyleWalletManager
 
     beforeEach(() => {
-      jest.clearAllMocks()
+      // Clear all mocks
       manager = new CWIStyleWalletManager(
         'admin.walletvendor.com',
         mockWalletBuilder,
@@ -537,7 +538,7 @@ describe('CWIStyleWalletManager Tests', () => {
 
     test('Password retriever callback: the test function is passed and returns a boolean', async () => {
       let capturedTestFn: ((candidate: string) => boolean) | null = null
-      const customPasswordRetriever = jest.fn(async (reason: string, testFn: (candidate: string) => boolean) => {
+      const customPasswordRetriever = async ((reason: string, testFn: (candidate: string) => boolean) => {
         capturedTestFn = testFn
         // In a real scenario the test function would validate a candidate.
         // For our test we simply return the correct password.
@@ -568,7 +569,7 @@ describe('CWIStyleWalletManager Tests', () => {
     test('Privileged key expiry: each call to decrypt via the privileged manager invokes passwordRetriever', async () => {
       // In a new-user flow, buildUnderlying is called without a privilegedKey,
       // so any later use of the privileged manager will trigger a password prompt.
-      const customPasswordRetriever = jest.fn(async (reason: string, testFn: (candidate: string) => boolean) => {
+      const customPasswordRetriever = async ((reason: string, testFn: (candidate: string) => boolean) => {
         return 'test-password'
       })
       ;(manager as any).passwordRetriever = customPasswordRetriever

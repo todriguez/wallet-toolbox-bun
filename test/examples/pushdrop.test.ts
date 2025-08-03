@@ -1,9 +1,10 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { Beef, PushDrop, SignActionArgs, WalletProtocol } from '@bsv/sdk'
 import { Setup, SetupWallet } from '../../src'
 import { logger } from '../utils/TestUtilsWalletStorage'
 
 describe('pushdrop example tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   test('0 pushdrop', async () => {
     if (Setup.noEnv('main')) return

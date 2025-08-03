@@ -1,10 +1,11 @@
-import { mockUnderlyingWallet, MockedBSV_SDK } from './WalletPermissionsManager.fixtures'
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
+import { mockUnderlyingWallet, MockedBSV_SDK } from './WalletPermissionsManager.fixtures.bun'
 import { WalletPermissionsManager } from '../WalletPermissionsManager'
 
-import { jest } from '@jest/globals'
-
 // Mock the @bsv/sdk module with our fixture/mocks:
-jest.mock('@bsv/sdk', () => MockedBSV_SDK)
+mock.module('@bsv/sdk', () => ({
+  ...MockedBSV_SDK
+}))
 
 describe('WalletPermissionsManager - Callbacks & Event Handling', () => {
   let underlying: ReturnType<typeof mockUnderlyingWallet>
@@ -17,7 +18,7 @@ describe('WalletPermissionsManager - Callbacks & Event Handling', () => {
   })
 
   afterEach(() => {
-    jest.clearAllMocks()
+    // Clear all mocks
   })
 
   // -------------------------------------------------------------------------
@@ -25,8 +26,8 @@ describe('WalletPermissionsManager - Callbacks & Event Handling', () => {
   // -------------------------------------------------------------------------
 
   it('bindCallback() should register multiple callbacks for the same event, which are called in sequence', async () => {
-    const cb1 = jest.fn(() => {})
-    const cb2 = jest.fn(() => {})
+    const cb1 = mock()
+    const cb2 = mock()
 
     // Bind both to "onProtocolPermissionRequested"
     manager.bindCallback('onProtocolPermissionRequested', cb1)
@@ -49,8 +50,8 @@ describe('WalletPermissionsManager - Callbacks & Event Handling', () => {
   })
 
   it('unbindCallback() by numeric ID should prevent the callback from being called again', async () => {
-    const cb1 = jest.fn(() => {})
-    const cb2 = jest.fn(() => {})
+    const cb1 = mock()
+    const cb2 = mock()
 
     // We get numeric IDs when binding
     const id1 = manager.bindCallback('onProtocolPermissionRequested', cb1)
@@ -77,9 +78,9 @@ describe('WalletPermissionsManager - Callbacks & Event Handling', () => {
   })
 
   it('unbindCallback() by function reference should remove the callback', async () => {
-    const cb1 = jest.fn(() => {})
-    const cb2 = jest.fn(() => {})
-    const cb3 = jest.fn(() => {})
+    const cb1 = mock()
+    const cb2 = mock()
+    const cb3 = mock()
 
     manager.bindCallback('onProtocolPermissionRequested', cb1)
     manager.bindCallback('onProtocolPermissionRequested', cb2)
@@ -107,11 +108,11 @@ describe('WalletPermissionsManager - Callbacks & Event Handling', () => {
   })
 
   it('a failing callback (throwing an error) does not block subsequent callbacks', async () => {
-    const goodCb = jest.fn(() => {})
-    const badCb = jest.fn().mockImplementation(() => {
+    const goodCb = mock()
+    const badCb = mock(() => {
       throw new Error('Intentional error')
     })
-    const finalCb = jest.fn(() => {})
+    const finalCb = mock()
 
     manager.bindCallback('onProtocolPermissionRequested', goodCb)
     manager.bindCallback('onProtocolPermissionRequested', badCb as any)
@@ -132,7 +133,7 @@ describe('WalletPermissionsManager - Callbacks & Event Handling', () => {
   // -------------------------------------------------------------------------
 
   it('should trigger onProtocolPermissionRequested with correct params when a non-admin domain requests a protocol operation', async () => {
-    const requestedCb = jest.fn(() => {})
+    const requestedCb = mock()
 
     // We bind to onProtocolPermissionRequested
     manager.bindCallback('onProtocolPermissionRequested', requestedCb)
@@ -169,7 +170,7 @@ describe('WalletPermissionsManager - Callbacks & Event Handling', () => {
   })
 
   it('should resolve the original caller promise when requests are granted', async () => {
-    const requestedCb = jest.fn(() => {})
+    const requestedCb = mock()
     manager.bindCallback('onProtocolPermissionRequested', requestedCb)
 
     // Start an operation that requires permission
@@ -203,7 +204,7 @@ describe('WalletPermissionsManager - Callbacks & Event Handling', () => {
   })
 
   it('should reject the original caller promise when permission is denied', async () => {
-    const requestedCb = jest.fn(() => {})
+    const requestedCb = mock()
 
     manager.bindCallback('onProtocolPermissionRequested', requestedCb)
     // Start an operation that requires protocol permission
@@ -231,7 +232,7 @@ describe('WalletPermissionsManager - Callbacks & Event Handling', () => {
   })
 
   it('multiple pending requests for the same resource should trigger only one onXxxRequested callback', async () => {
-    const requestedCb = jest.fn(() => {})
+    const requestedCb = mock()
     manager.bindCallback('onProtocolPermissionRequested', requestedCb)
 
     // We'll do two calls that require the SAME resource:
@@ -274,7 +275,7 @@ describe('WalletPermissionsManager - Callbacks & Event Handling', () => {
   })
 
   it('multiple pending requests for different resources should trigger separate onXxxRequested callbacks', async () => {
-    const requestedCb = jest.fn(() => {})
+    const requestedCb = mock()
     manager.bindCallback('onProtocolPermissionRequested', requestedCb)
 
     // We'll do two calls that require DIFFERENT resources:
@@ -312,12 +313,23 @@ describe('WalletPermissionsManager - Callbacks & Event Handling', () => {
     const secondID = (requestedCb.mock as any).calls[1][0].requestID
     expect(firstID).not.toBe(secondID)
 
+    // Set up handlers for both promises
+    const promise1 = call1.then(result => {
+      expect(result).toBeDefined()
+      return 'resolved'
+    })
+    const promise2 = call2.catch(err => {
+      expect(err.message).toBe('Permission denied.')
+      return 'rejected'
+    })
+    
     // We'll grant the first, deny the second
-    manager.grantPermission({ requestID: firstID, ephemeral: true })
-    manager.denyPermission(secondID)
-
-    // call1 resolves, call2 rejects
-    await expect(call1).resolves.toBeDefined()
-    await expect(call2).rejects.toThrow(/Permission denied/)
+    await manager.grantPermission({ requestID: firstID, ephemeral: true })
+    await manager.denyPermission(secondID)
+    
+    // Wait for both to complete
+    const [result1, result2] = await Promise.all([promise1, promise2])
+    expect(result1).toBe('resolved')
+    expect(result2).toBe('rejected')
   })
 })

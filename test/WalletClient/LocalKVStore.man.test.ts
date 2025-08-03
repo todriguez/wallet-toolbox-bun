@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { LocalKVStore, WalletClient } from '@bsv/sdk'
 import { Chain } from '../../src/sdk/types'
 import { createSetup, LocalWalletTestOptions } from '../utils/localWalletMethods'
@@ -12,7 +13,7 @@ const options: LocalWalletTestOptions = {
 }
 
 describe('LocalKVStore tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   test('0 unencrypted Wallet', async () => {
     const originator = 'wallet-toolbox.tests'

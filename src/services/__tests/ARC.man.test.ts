@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { _tu } from '../../../test/utils/TestUtilsWalletStorage'
 import { sdk, wait } from '../../index.client'
 import { ARC } from '../providers/ARC'
@@ -6,7 +7,7 @@ import { arcDefaultUrl } from '../createDefaultWalletServicesOptions'
 import { Setup } from '../../index.all'
 
 describe('ARC tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   const envTest = _tu.getEnv('test')
   const arcTest = new ARC(arcDefaultUrl(envTest.chain), {

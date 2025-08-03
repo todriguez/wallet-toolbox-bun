@@ -1,9 +1,10 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { Beef, Utils } from '@bsv/sdk'
 import { sdk, Services, sha256Hash, wait } from '../../src/index.all'
 import { _tu, TestSetup1Wallet } from '../utils/TestUtilsWalletStorage'
 
 describe('Wallet services tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   const ctxs: TestSetup1Wallet[] = []
 

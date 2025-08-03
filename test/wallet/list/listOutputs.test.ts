@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import {
   BasketStringUnder300Bytes,
   Beef,
@@ -11,7 +12,7 @@ import path from 'path'
 import 'fake-indexeddb/auto'
 
 describe('listOutputs test', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   const amount = 1319
   const env = _tu.getEnv('test')

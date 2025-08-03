@@ -1,10 +1,11 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { BeefTx } from '@bsv/sdk'
 import { Services } from '../../index.client'
 import { _tu, logger } from '../../../test/utils/TestUtilsWalletStorage'
 import { sdk, Setup } from '../../index.all'
 
 describe('postBeef service tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   test('0 postBeef mainnet', async () => {
     if (Setup.noEnv('main')) return

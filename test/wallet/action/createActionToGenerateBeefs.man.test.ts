@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import * as bsv from '@bsv/sdk'
 import { sdk, Wallet } from '../../../src/index.all'
@@ -13,7 +14,7 @@ import {
 } from '../../utils/TestUtilsWalletStorage'
 
 describe('createActionToGenerateBeefs test', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   const ctxs: TestWalletNoSetup[] = []
 
@@ -23,7 +24,7 @@ describe('createActionToGenerateBeefs test', () => {
       // Mock the services postBeef to avoid actually broadcasting new transactions and collect beef data.
       services.postBeef = jest
         .fn()
-        .mockImplementation((beef: bsv.Beef, txids: string[]): Promise<sdk.PostBeefResult[]> => {
+         = (beef: bsv.Beef, txids: string[]: Promise<sdk.PostBeefResult[]> => {
           const r: sdk.PostBeefResult = {
             name: 'mock',
             status: 'success',

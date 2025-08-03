@@ -1,8 +1,9 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { stampLog, stampLogFormat } from '../../../../../src/utility/stampLog'
 import { TestUtilsWalletStorage as _tu, TestWalletNoSetup } from '../../../../../test/utils/TestUtilsWalletStorage'
 
 describe('stampLog and stampLogFormat Tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   const ctxs: TestWalletNoSetup[] = []
 

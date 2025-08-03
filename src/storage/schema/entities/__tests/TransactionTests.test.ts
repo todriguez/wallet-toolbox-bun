@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { Knex } from 'knex'
 import * as bsv from '@bsv/sdk'
 import { createSyncMap, sdk, SyncMap, TableTransaction } from '../../../../../src'
@@ -5,7 +6,7 @@ import { TestUtilsWalletStorage as _tu, TestWalletNoSetup } from '../../../../..
 import { EntityTransaction } from '../EntityTransaction'
 
 describe('Transaction class method tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   const env = _tu.getEnv('test')
   const ctxs: TestWalletNoSetup[] = []

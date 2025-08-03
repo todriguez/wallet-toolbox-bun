@@ -1,8 +1,9 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { sdk } from '../../../src/index.client'
 import { _tu, TestSetup1Wallet } from '../../utils/TestUtilsWalletStorage'
 
 describe('Wallet constructor tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   const chain: sdk.Chain = 'test'
   const ctxs: TestSetup1Wallet[] = []

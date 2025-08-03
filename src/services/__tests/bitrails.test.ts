@@ -1,8 +1,9 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { convertProofToMerklePath, sdk, Services, TscMerkleProofApi } from '../../index.client'
 import { Bitails, BitailsMerkleProof } from '../providers/Bitails'
 
 describe('bitrails tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   test('0 verify merkle proof to merkle path', async () => {
     const mp = convertProofToMerklePath('068f2ce0d01b5f1e7c7a07c209c3c67d583aeae83e11e92801b51c36f81d6b67', proof2)

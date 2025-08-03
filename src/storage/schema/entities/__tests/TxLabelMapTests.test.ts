@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { EntityTxLabelMap } from '../EntityTxLabelMap'
 import { createSyncMap, sdk, SyncMap, TableTxLabelMap } from '../../../../../src'
 import { TestUtilsWalletStorage as _tu, TestWalletNoSetup } from '../../../../../test/utils/TestUtilsWalletStorage'
@@ -5,7 +6,7 @@ import { EntityTransaction } from '../EntityTransaction'
 import { EntityTxLabel } from '../EntityTxLabel'
 
 describe('TxLabelMap Class Tests', () => {
-  jest.setTimeout(99999999) // Extend timeout for database operations
+  // Test timeout: 99999999ms // Extend timeout for database operations
 
   const env = _tu.getEnv('test') // Test environment
   const ctxs: TestWalletNoSetup[] = [] // Context for primary databases
@@ -144,7 +145,7 @@ describe('TxLabelMap Class Tests', () => {
   // Test: `mergeNew` inserts entity
   test('8_mergeNew_inserts_entity', async () => {
     const storage: any = {
-      insertTxLabelMap: jest.fn()
+      insertTxLabelMap: (() => {})
     }
     const syncMap: any = {
       transaction: { idMap: { 123: 999 } },
@@ -172,7 +173,7 @@ describe('TxLabelMap Class Tests', () => {
   // Test: `mergeExisting` updates entity
   test('9_mergeExisting_updates_entity', async () => {
     const storage: any = {
-      updateTxLabelMap: jest.fn()
+      updateTxLabelMap: (() => {})
     }
 
     const txLabelMap = new EntityTxLabelMap({

@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { MerklePath } from '@bsv/sdk'
 import { asArray, EntityProvenTxReq, sdk, verifyOne, verifyTruthy, wait } from '../../src/index.client'
 import { TaskCheckForProofs } from '../../src/monitor/tasks/TaskCheckForProofs'
@@ -10,7 +11,7 @@ import exp from 'constants'
 import { TaskReviewStatus } from '../../src/monitor/tasks/TaskReviewStatus'
 
 describe('Monitor tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   const env = _tu.getEnv('test')
   const ctxs: TestSetup1Wallet[] = []

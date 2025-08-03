@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { _tu, TestSetup1 } from '../../utils/TestUtilsWalletStorage'
 import { sdk, StorageProvider, StorageProviderOptions } from '../../../src/index.client'
 
@@ -6,7 +7,7 @@ import { StorageIdb } from '../../../src/storage/StorageIdb'
 import 'fake-indexeddb/auto'
 
 describe('idb find tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   const chain: sdk.Chain = 'test'
   const env = _tu.getEnv(chain)

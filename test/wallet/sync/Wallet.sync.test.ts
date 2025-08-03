@@ -1,9 +1,10 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { verifyOne, verifyOneOrNone, verifyTruthy, wait, Wallet, WalletStorageManager } from '../../../src/index.client'
 import { StorageKnex } from '../../../src/storage/StorageKnex'
 import { _tu, logger, TestWalletNoSetup } from '../../utils/TestUtilsWalletStorage'
 
 describe('Wallet sync tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   const env = _tu.getEnvFlags('test')
 

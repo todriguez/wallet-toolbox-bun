@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { _tu, TestSetup1 } from '../utils/TestUtilsWalletStorage'
 import { sdk, StorageProvider, StorageKnex, verifyOne } from '../../src/index.all'
 import { normalizeDate, setLogging, updateTable, verifyValues } from '../utils/TestUtilsWalletStorage'
@@ -22,7 +23,7 @@ import {
 setLogging(false)
 
 describe('update tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   const chain: sdk.Chain = 'test'
   const env = _tu.getEnvFlags(chain)

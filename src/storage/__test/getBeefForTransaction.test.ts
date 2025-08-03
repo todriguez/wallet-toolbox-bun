@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { Beef, ListActionsResult, ListOutputsResult } from '@bsv/sdk'
 import {
   TrxToken,
@@ -51,7 +52,7 @@ import {
 } from '../../index.client'
 
 describe('getBeefForTransaction tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   test('0_', async () => {
     const ps = new ProtoStorage('main')

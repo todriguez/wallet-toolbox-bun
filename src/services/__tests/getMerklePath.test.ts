@@ -1,7 +1,8 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { Services } from '../../index.client'
 
 describe('getRawTx service tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   test('0', async () => {
     const options = Services.createDefaultOptions('main')

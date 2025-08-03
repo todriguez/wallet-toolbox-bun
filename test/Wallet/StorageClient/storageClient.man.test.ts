@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { sdk, StorageClient } from '../../../src/index.all'
 import { _tu, TestWalletOnly } from '../../utils/TestUtilsWalletStorage'
@@ -7,7 +8,7 @@ import { _tu, TestWalletOnly } from '../../utils/TestUtilsWalletStorage'
  */
 
 describe('walletStorageClient test', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   const env = _tu.getEnv('test')
   const testName = () => expect.getState().currentTestName || 'test'

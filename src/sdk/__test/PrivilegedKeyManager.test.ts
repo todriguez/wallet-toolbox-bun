@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { PrivilegedKeyManager } from '../PrivilegedKeyManager'
 import { Utils, PrivateKey, Hash, Random } from '@bsv/sdk'
 
@@ -544,7 +545,7 @@ describe('PrivilegedKeyManager', () => {
     })
     it('Calls keyGetter only once if getPrivilegedKey is invoked multiple times within retention period', async () => {
       // Create a mock keyGetter that returns a PrivateKey
-      const keyGetterMock = jest.fn(async (reason: string) => {
+      const keyGetterMock = async ((reason: string) => {
         return new PrivateKey(getRandom32ByteHex(), 'hex')
       })
 
@@ -565,7 +566,7 @@ describe('PrivilegedKeyManager', () => {
     })
 
     it('Destroys key after retention period elapses', async () => {
-      const keyGetterMock = jest.fn(async (reason: string) => {
+      const keyGetterMock = async ((reason: string) => {
         return new PrivateKey(getRandom32ByteHex(), 'hex')
       })
 
@@ -589,7 +590,7 @@ describe('PrivilegedKeyManager', () => {
     })
 
     it('Explicitly calls destroyKey() and removes all chunk properties', async () => {
-      const keyGetterMock = jest.fn(async (reason: string) => {
+      const keyGetterMock = async ((reason: string) => {
         return new PrivateKey(getRandom32ByteHex(), 'hex')
       })
       const km = new PrivilegedKeyManager(keyGetterMock, 5000)
@@ -612,7 +613,7 @@ describe('PrivilegedKeyManager', () => {
 
     it('Reuses in-memory obfuscated key if data is valid, otherwise fetches a new key', async () => {
       const mockHex = getRandom32ByteHex()
-      const keyGetterMock = jest.fn(async () => new PrivateKey(mockHex, 'hex'))
+      const keyGetterMock = async (() => new PrivateKey(mockHex, 'hex'))
 
       const km = new PrivilegedKeyManager(keyGetterMock, 5000)
 

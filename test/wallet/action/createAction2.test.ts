@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import chalk from 'chalk'
 import fs from 'fs'
 import path from 'path'
@@ -25,7 +26,7 @@ function sanitizeTestName(testName: string): string {
 }
 
 describe('createAction2 nosend transactions', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   let ctxs: TestWalletNoSetup[] = []
   const env = _tu.getEnv('test')

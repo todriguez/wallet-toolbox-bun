@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
 import { Transaction as BsvTransaction, Script } from '@bsv/sdk'
@@ -12,7 +13,7 @@ import {
 } from '../../generateChange'
 
 describe('generateChange tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   test('0 two outputs', async () => {
     const params: GenerateChangeSdkParams = {

@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import {
   AcquireCertificateArgs,
   Certificate,
@@ -10,7 +11,7 @@ import { _tu, expectToThrowWERR } from '../../utils/TestUtilsWalletStorage'
 import { sdk, Wallet } from '../../../src/index.all'
 
 describe('acquireCertificate tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   test('00', () => {})
   if (_tu.noEnv('test')) return

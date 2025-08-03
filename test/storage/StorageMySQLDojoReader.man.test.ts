@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 // @ts-nocheck
 import { _tu } from '../utils/TestUtilsWalletStorage'
 import { entity, maxDate, sdk, StorageKnex, sync } from '../../src/index.all'
@@ -7,7 +8,7 @@ import * as dotenv from 'dotenv'
 dotenv.config()
 
 describe('StorageMySQLDojoReader tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   const chain: sdk.Chain = 'test'
   const env = _tu.getEnv(chain)

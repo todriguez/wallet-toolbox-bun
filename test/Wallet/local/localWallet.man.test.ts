@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, test, mock } from 'bun:test'
 import { EntitySyncState, sdk } from '../../../src'
 import { _tu, logger } from '../../utils/TestUtilsWalletStorage'
 import { specOpInvalidChange } from '../../../src/sdk'
@@ -13,7 +14,7 @@ const options: LocalWalletTestOptions = {
 }
 
 describe('localWallet tests', () => {
-  jest.setTimeout(99999999)
+  // Test timeout: 99999999ms
 
   //  test('00', () => {})
   //  if (_tu.noTestEnv(chain)) return
